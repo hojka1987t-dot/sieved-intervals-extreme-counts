@@ -1,0 +1,72 @@
+\section{Aligned windows}\label{sec:aligned}
+
+\subsection{The centres \texorpdfstring{$X_S$}{X\_S}}
+Let $S$ be a finite set of primes, $p>\max S$, $d_S=\prod_{\ell\in S}\ell$, and let $X_S$, $\cM_S$ and $w_S$ be as in Section~\ref{sec:intro}; the centres $X_S$ are the integers $kN/d_S$ with $\gcd(k,d_S)=1$. For $m\in\cM_S$ put $c_S(m)=m\,w_S(m)=\prod_{\ell\in S,\,\ell\nmid m}(\ell-2)/(\ell-1)$; if $2\in S$ then $c_S(m)=0$ for odd $m$. Since $\sum_{e\ge1}\ell^{-e}=1/(\ell-1)$ and $\sum_{e\ge1}e\,\ell^{-e}=\ell/(\ell-1)^2$,
+\begin{equation}\label{eq:wsum}
+\sum_{m\in\cM_S}w_S(m)=\prod_{\ell\in S}\Bigl(\frac{\ell-2}{\ell-1}+\frac1{\ell-1}\Bigr)=1,\qquad\sum_{m\in\cM_S}w_S(m)\log m=\sum_{\ell\in S}\frac{\ell\log\ell}{(\ell-1)^2}=L_S,
+\end{equation}
+and $\sum_mw_S(m)\,m^{1/2}<\infty$, $\sum_mw_S(m)\log^2m<\infty$.
+
+\begin{proposition}\label{prop:decomp}
+Let $S$ and $k\ge2$ be fixed. Uniformly for $1\le T\le p^k$, the number of $t\in(0,T]$ for which $X_S+t$ is a point, and the number of such $t\in[-T,0)$, are both equal to
+\[
+H_S(T)+O\bigl(T\,e^{-c\sqrt{\log p}}+\log^{|S|}(2T)\bigr),\qquad H_S(T)=\sum_{m\in\cM_S}c_S(m)\,B(T/m,p).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $t\ne0$. Then $X_S+t$ is a point if and only if $\ell\nmid t$ for the primes $\ell\le p$ outside $S$ and $t\not\equiv-X_S\pmod\ell$ for $\ell\in S$. Write $|t|=mn$ with $m\in\cM_S$ and $n$ coprime to $d_S$. The first condition says that $n=1$ or $P^-(n)>p$. For $\ell\in S$ with $\ell\mid m$ the second condition holds, and for $\ell\in S$ with $\ell\nmid m$ it excludes one non-zero residue class of $n$ modulo $\ell$, which depends on $m$ and on the sign of $t$. So for each $m$ and each sign the admissible $n>1$ are those with $P^-(n)>p$ in a set of $c_S(m)\,\varphi(d_S)$ reduced classes modulo $d_S$, and by Lemma~\ref{lem:rough} there are $c_S(m)\,B(T/m,p)+O\bigl((T/m)\,e^{-c\sqrt{\log p}}\bigr)$ of them up to $T/m$. Summing over $m\le T$, with $\sum_m1/m<\infty$ and $\#\{m\in\cM_S:m\le T\}\ll\log^{|S|}(2T)$ for the terms $n=1$, gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:centres}]
+The point $t=0$ does not count, so by Proposition~\ref{prop:decomp}, \eqref{eq:scale} and~\eqref{eq:wsum},
+\[
+c_{X_S}(Y)-c_0(Y)=2\int_0^Y\sum_{m\in\cM_S}w_S(m)\bigl(g_p(t/m)-g_p(t)\bigr)\,dt+O\bigl(Y\,e^{-c\sqrt{\log p}}\bigr).
+\]
+Put $t=Ye^{-r}$ and $\varepsilon_m=\log m/\log p$. The integral becomes
+\[
+\frac{Y}{\log p}\int_0^\infty e^{-r}\,h\Bigl(u-\frac r{\log p}\Bigr)dr,\qquad h(x)=\sum_{m\in\cM_S}w_S(m)\bigl(\omega(x-\varepsilon_m)-\omega(x)\bigr).
+\]
+Let $\mathcal D$ be the compact set of the statement and choose $\delta>0$ with $\mathcal D+[-2\delta,0]\subset(1,2)\cup(2,\infty)$. For $x\in\mathcal D+[-\delta,0]$ and $\varepsilon_m\le\delta$ we have $\omega(x-\varepsilon_m)-\omega(x)=-\varepsilon_m\,\omega'(x)+O(\varepsilon_m^2)$, and the $m>p^\delta$ have total weight $O(p^{-\delta/2})$. By~\eqref{eq:wsum}, $h(x)=-L_S\,\omega'(x)/\log p+O(1/\log^2p)$. For $r\le\delta\log p$, $\omega'(u-r/\log p)=\omega'(u)+O(r/\log p)$, and the range $r>\delta\log p$ contributes $O(p^{-\delta})$ since $|h|\le1$. Hence the integral is $-(L_S\,\omega'(u)+O(1/\log p))\,Y/\log^2p$.
+\end{proof}
+
+With the Lipschitz property of $\omega$ in place of the expansion, the same computation gives
+\[
+c_{X_S}(Y)=\bigl(2\,\omega(u)+O(1/\log p)\bigr)\,Y/\log p
+\]
+uniformly for $u$ in compact subsets of $(1,\infty)$. More generally:
+
+\begin{proof}[Proof of Theorem~\ref{thm:aligned}(a)]
+Let $X$ be a multiple of $Q_K$ and let the points of $w$ be $X+t$ with $t$ in an interval $I$ of length $y$ contained in $[-(A+1)y,(A+1)y]$. Let $P_K=\prod_{\ell\le K}\ell$. Write $|t|=mn$ with $m$ composed of primes $\le K$ and $n$ coprime to $P_K$. Then $X+t$ is a point if and only if $n=1$ or $P^-(n)>p$, and $\gcd(X+t,P_K)=1$. For fixed $m$ and a fixed sign of $t$, the last condition depends on $n$ modulo $P_K$, and it holds for a proportion $\pi(m)=\prod_{\ell\le K}\pi_\ell(m)$ of the reduced classes, where $\pi_\ell(m)$ is $1$ if $\ell\mid X$ and $\ell\nmid m$, $0$ if $\ell\mid X$ and $\ell\mid m$, $(\ell-2)/(\ell-1)$ if $\ell\nmid X$ and $\ell\nmid m$, and $1$ if $\ell\nmid X$ and $\ell\mid m$. In each case $\sum_{e\ge0}\ell^{-e}\pi_\ell(\ell^e)=1$, so $\sum_m\pi(m)/m=1$.
+
+The $n$ belonging to a given $m$ and sign fill an interval $(a,b]$ with $b\le(A+1)y/m$, and the lengths of the at most two such intervals add up to $y/m+O(1)$. By Lemma~\ref{lem:rough} with $d=P_K$, the number of admissible $n>1$ in $(a,b]$ is $\pi(m)\int_a^bg_p+O(b\,e^{-c\sqrt{\log p}})$. We claim that
+\[
+\int_a^bg_p(t)\,dt=\frac{(b-a)\,\omega(u)}{\log p}+O\Bigl(\frac ym\cdot\frac{1+\log m+\log\log p}{\log^2p}\Bigr).
+\]
+If $b<y/(m\log p)$, both terms on the left and on the right are $O(y/(m\log^2p))$. Otherwise $\log t/\log p=u+O((1+\log m+\log\log p)/\log p)$ for $b/\log p\le t\le b$, and the claim follows from the Lipschitz property of $\omega$, the part $t<b/\log p$ being $O(b/\log^2p)$. Summing over $m\le M_0$ gives $\bigl(\sum_{m\le M_0}\pi(m)/m\bigr)\,\omega(u)\,y/\log p$ up to $O_{M_0}(y\log\log p/\log^2p)$. For the $m>M_0$ the same lemma with $d=1$ gives at most $O(y/(m\log p))$ admissible $n>1$ when $(A+1)y/m>p$ and none otherwise, and the $n=1$ contribute $O(\log^Ky)$. Since $\sum_m1/m$ converges, letting $M_0\to\infty$ slowly gives $\pts{w}=(\omega(u)+o(1))\,y/\log p$, and $\varphi(N)/N=e^{-\gamma}(1+o(1))/\log p$ by Mertens' theorem.
+\end{proof}
+
+\subsection{Exact counts}
+Table~\ref{tab:centres} compares Theorem~\ref{thm:centres} with exact counts, obtained by sieving $[-Y,Y]$. The main term $2H_S(Y)-2H_\emptyset(Y)$ of Proposition~\ref{prop:decomp} differs from the exact difference by less than $0.2\%$ of $c_0(Y)$ in every row. The asymptotic formula is approached slowly, and more slowly for larger $S$: the weights $w_S$ have the heavy tail $\sum_{m>x}w_S(m)\asymp(\log x)^{|S|-1}/x$, and the $m$ with $\log m$ comparable to $\log p$, which are neglected in the limit, are not rare at these $p$. For $p=997$ and $u=1.5$ even the sign is not yet the asymptotic one. The main term can be evaluated for much larger $p$: for the five sets $S$ of Table~\ref{tab:centres}, its ratio to the asymptotic formula lies between $1.04$ and $1.07$ at $p=10^{24}$ and between $1.010$ and $1.017$ at $p=10^{96}$ when $u=1.8$, and between $1.35$ and $1.58$, respectively $1.08$ and $1.13$, when $u=3.3$. So for the centres with several shifted primes the order of Theorem~\ref{thm:centres} is reached only for large $p$.
+
+\begin{table}[h]
+\centering
+\caption{$c_{X_S}(Y)-c_0(Y)$ for $Y=\floor{p^u}$: exact counts, the main term $2H_S(Y)-2H_\emptyset(Y)$ of Proposition~\ref{prop:decomp} (with the terms $n=1$), and $-2L_S\,\omega'(u)\,Y/\log^2p$ (Theorem~\ref{thm:centres}). The residues of $X_S$ modulo the primes of $S$ are $1$ for $S=\{2\}$, $\{3\}$, $\{2,3\}$, then $1,2,1$ for $\{2,3,5\}$ and $1,1,2,3$ for $\{2,3,5,7\}$; the exact counts depend slightly on them (for $p=997$ and $S=\{2,3,5\}$ they range from $20\,476$ to $20\,587$).}\label{tab:centres}
+\small
+\begin{tabular}{llrrr}
+\toprule
+& $S$ & exact & main term & asymptotic\\
+\midrule
+$p=9973$, $u=1.8$ & $\{2\}$ & $187\,474$ & $188\,319$ & $159\,195$\\
+$Y=15\,771\,989$ & $\{3\}$ & $111\,756$ & $112\,214$ & $94\,620$\\
+$c_0(Y)=2\,032\,236$ & $\{2,3\}$ & $267\,483$ & $269\,432$ & $253\,815$\\
+& $\{2,3,5\}$ & $269\,687$ & $272\,433$ & $311\,571$\\
+& $\{2,3,5,7\}$ & $241\,015$ & $244\,227$ & $355\,022$\\
+\midrule
+$p=997$, $u=2.5$ & $\{2\}$ & $-93\,648$ & $-99\,832$ & $-76\,282$\\
+$Y=31\,386\,139$ & $\{3\}$ & $-54\,763$ & $-58\,518$ & $-45\,339$\\
+$c_0(Y)=4\,999\,014$ & $\{2,3\}$ & $-52\,411$ & $-61\,704$ & $-121\,621$\\
+& $\{2,3,5\}$ & $20\,543$ & $11\,145$ & $-149\,297$\\
+\bottomrule
+\end{tabular}
+\end{table}

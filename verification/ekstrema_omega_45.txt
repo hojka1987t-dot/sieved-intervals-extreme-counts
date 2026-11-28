@@ -1,0 +1,23 @@
+checks: omega(2.5) - (1 + log 1.5)/2.5 = 4.0e-45;  rho(2) - (1 - log 2) = -6.0e-45
+
+critical points of omega and omega(v_i) - e^-gamma (45 digits):
+  v_0 = 2.763222834351   omega - e^-gamma = +5.6838068429e-03
+  v_1 = 3.469748858819   omega - e^-gamma = -6.3665459446e-04
+  v_2 = 4.217539364077   omega - e^-gamma = +6.2207205018e-05
+  v_3 = 4.994936147262   omega - e^-gamma = -5.0172223953e-06
+  v_4 = 5.779739249119   omega - e^-gamma = +3.3887136896e-07
+  v_5 = 6.561159255973   omega - e^-gamma = -2.0300646024e-08
+  v_6 = 7.346051610824   omega - e^-gamma = +1.0948741742e-09
+  v_7 = 8.135903552321   omega - e^-gamma = -5.3385259346e-11
+
+signs used in the proof of Corollary 1.2(a):
+  omega(v_1+2) - e^-gamma = -4.8663604446e-07   (negative)
+  omega(v_0+2) - e^-gamma = +1.3300809598e-06   (positive)
+
+second route (classical bound |omega(u) - e^-gamma| <= rho(u-1)/u):
+  rho(u-1)/u = omega(v_2) - e^-gamma at u_2 = 5.98265;  = e^-gamma - omega(v_1) at u_1 = 5.16081
+  critical points in [v_1, u_2]: v_1 (-6.37e-04), v_2 (+6.22e-05), v_3 (-5.02e-06), v_4 (+3.39e-07)
+  critical points in [v_0, u_1]: v_0 (+5.68e-03), v_1 (-6.37e-04), v_2 (+6.22e-05), v_3 (-5.02e-06)
+  sign changes of omega' on (2, 8.5), grid step 1e-3: 8 (expected 8)
+  omega(v_2) is the largest and omega(v_1) the least value at the critical points up to u_2, u_1: True
+  max of |omega(u) - e^-gamma| / (rho(u-1)/u) on the grid: 0.1226 (the bound holds there)

@@ -1,0 +1,14 @@
+m_0 = 1.4003003600;  P(V < m_0) = 0.7462572101;  kappa_2 = 2P - 1 = 0.4925144203;  kappa = 1 + kappa_2 = 1.4925144203
+slope of sigma^-(2+delta): (e^gamma/4) kappa_2 = 0.219301  (Maier: e^gamma/4 = 0.445268)
+check: int_0^m0 s rho ds = 0.89053621 (e^gamma/2 = 0.89053621); E|m_0 - V|/m_0 = 0.492514; E V = 1.000000; E V^2 = 1.499998
+  K = 97: E log M = 4.1149 (log K - gamma = 3.9975); Var/log^2 K = 0.5253; mass in the last bin 3.7e-33
+  K = 1000: E log M = 6.3639 (log K - gamma = 6.3305); Var/log^2 K = 0.5022; mass in the last bin 4.2e-22
+  K = 100000: E log M = 10.9397 (log K - gamma = 10.9357); Var/log^2 K = 0.4990; mass in the last bin 1.8e-11
+  K = 10000000: E log M = 15.5411 (log K - gamma = 15.5409); Var/log^2 K = 0.4993; mass in the last bin 2.4e-07
+
+       C     window at 0     best K   2F_K(C/2)/(C log C)   log K/log C   (limits: kappa_2 = 0.4925, 1/m_0 = 0.7141)
+      1e+02     0.6410               7       0.4189             0.423
+      1e+03     0.7555              53       0.4292             0.575
+      1e+04     0.8162             316       0.4404             0.625
+      1e+06     0.8774            7943       0.4555             0.650
+      1e+09     0.9183         1258925       0.4671             0.678

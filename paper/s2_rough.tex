@@ -1,0 +1,53 @@
+\section{Integers without small prime factors}\label{sec:rough}
+
+We extend $\omega$ by $\omega(u)=0$ for $u<1$. Then $\frac12\le\omega\le1$ on $[1,\infty)$, $\omega$ is Lipschitz on $[1,\infty)$ and differentiable on $(1,\infty)$ except at $u=2$, where $\omega'$ jumps from $-\frac14$ to $\frac14$; for $u>2$ we have $\omega'(u)=(\omega(u-1)-\omega(u))/u$, so $\omega'$ is Lipschitz on compact subsets of $(1,2)\cup(2,\infty)$.
+
+Let $P^-(n)$ be the least prime factor of $n$. For real $z\ge2$ and $x\ge1$, and integers $d\ge1$ and $a$, let
+\[
+\Phi(x,z;d,a)=\#\{1<n\le x:\ P^-(n)>z,\ n\equiv a\ (\mathrm{mod}\ d)\},\qquad
+B(x,z)=\int_z^x\omega\Bigl(\frac{\log t}{\log z}\Bigr)\frac{dt}{\log z},
+\]
+with $B(x,z)=0$ for $x\le z$. Note that $n=1$ is not counted. With $x=z^u$ and $t=z^v$ we have $B(x,z)=\int_1^u\omega(v)\,z^v\,dv$.
+
+\begin{lemma}\label{lem:rough}
+Let $k\ge2$ and $d\ge1$ be fixed. There are $c>0$ and $z_0$ such that, uniformly for $z\ge z_0$, $1\le x\le z^k$ and $\gcd(a,d)=1$,
+\[
+\Phi(x,z;d,a)=\frac{B(x,z)}{\varphi(d)}+O\bigl(x\,e^{-c\sqrt{\log z}}\bigr).
+\]
+\end{lemma}
+
+For $d=1$ this is a form of de Bruijn's estimate for the number of integers without small prime factors (cf.~\cite[\S III.6]{Te}); we give the short proof because we need the residue classes and this form of the main term.
+
+\begin{proof}
+Let $\cE(t)=e^{-c\sqrt{\log t}}$, with $c>0$ so small that $\pi(t;d,a)=\li(t)/\varphi(d)+O(t\,\cE(t))$ for $t\ge2$ and all $a$ coprime to $d$ (the prime number theorem for the fixed modulus $d$), and let $z_0$ exceed the prime factors of $d$. For $x\le z$ both sides vanish. We show by induction on the integer $k\ge2$ that the estimate holds for $z\le x\le z^k$.
+
+For $x\le z^2$ the integers counted are primes, so $\Phi(x,z;d,a)=\pi(x;d,a)-\pi(z;d,a)$, while $B(x,z)=\li(x)-\li(z)$ because $\omega(v)=1/v$ on $[1,2]$. This is the case $k=2$.
+
+Let $k\ge3$ and $z^2<x\le z^k$. Every $n>1$ with $P^-(n)>z$ is uniquely $n=\ell m$ with a prime $\ell=P^-(n)>z$ and either $m=1$ or $P^-(m)\ge\ell$; in the second case $\ell\le\sqrt x$. Hence (Buchstab's identity)
+\[
+\Phi(x,z;d,a)=\pi(x;d,a)-\pi(z;d,a)+\sum_{z<\ell\le\sqrt x}\Phi\bigl(x/\ell,\ell^-;d,a\bar\ell\bigr),
+\]
+where $\ell\bar\ell\equiv1\pmod d$ and $\Phi(\cdot,\ell^-;\cdot)$ is the limit of $\Phi(\cdot,z';\cdot)$ as $z'\to\ell$ from below. Since $x/\ell<\ell^{k-1}$, the induction hypothesis for $z'$ close to $\ell$, together with the continuity of $B$ and $\cE$, gives $\Phi(x/\ell,\ell^-;d,b)=B(x/\ell,\ell)/\varphi(d)+O\bigl((x/\ell)\,\cE(\ell)\bigr)$ for every $b$ coprime to $d$. The error terms sum to $O\bigl(x\,\cE(z)\sum_{z<\ell\le\sqrt x}1/\ell\bigr)=O_k(x\,\cE(z))$. For the main terms let $h(t)=B(x/t,t)$ for $z\le t\le\sqrt x$. Then $h(\sqrt x)=0$, $0\le h(t)\le x/(t\log t)$, and $h$ is absolutely continuous with $|h'(t)|\ll_kx/(t^2\log t)$, because $0\le\omega\le1$ and $|\omega'|\le1$. Partial summation with $\pi(t)=\li(t)+O(t\,\cE(t))$ gives
+\[
+\sum_{z<\ell\le\sqrt x}h(\ell)=\int_z^{\sqrt x}h(t)\,\frac{dt}{\log t}+O_k\bigl(x\,\cE(z)\bigr).
+\]
+It remains to check the identity
+\begin{equation}\label{eq:Bid}
+B(x,z)=\li(x)-\li(z)+\int_z^{\sqrt x}B(x/t,t)\,\frac{dt}{\log t}\qquad(x\ge z^2).
+\end{equation}
+Put $x=z^u$ and $t=z^\tau$. Then $\li(x)-\li(z)=\int_1^uz^v\,dv/v$, and $B(x/t,t)=\int_1^{u/\tau-1}\omega(r)\,t^r\,dr$. Substituting $v=\tau(r+1)$ and exchanging the integrals, the last term of~\eqref{eq:Bid} becomes
+\[
+\int_2^uz^v\Bigl(\int_1^{v/2}\omega\Bigl(\frac v\tau-1\Bigr)\frac{d\tau}{\tau^2}\Bigr)dv=\int_2^u\frac{z^v}v\Bigl(\int_1^{v-1}\omega(r)\,dr\Bigr)dv .
+\]
+Since $v\,\omega(v)=1+\int_1^{v-1}\omega(r)\,dr$ for $v\ge2$ and $v\,\omega(v)=1$ for $1\le v\le2$, the right-hand side of~\eqref{eq:Bid} is $\int_1^u\omega(v)\,z^v\,dv=B(x,z)$.
+\end{proof}
+
+We use the lemma with $z=p$. Let $g_p(t)=\omega(\log t/\log p)/\log p$; thus $g_p(t)=0$ for $t<p$, and $B(x,p)=\int_0^xg_p(t)\,dt$. For real $T>0$ and an integer $m\ge1$,
+\begin{equation}\label{eq:scale}
+m\,B(T/m,p)=\int_0^Tg_p(t/m)\,dt .
+\end{equation}
+Integrating by parts, for fixed $k$ and $p\le x\le p^k$ with $u=\log x/\log p$,
+\begin{equation}\label{eq:Bfirst}
+B(x,p)=\frac{x\,\omega(u)-p}{\log p}+O\Bigl(\frac x{\log^2p}\Bigr).
+\end{equation}
+The number of points in $(0,x]$ is $1+\Phi(x,p)$, where $\Phi(x,p)=\Phi(x,p;1,0)$; in particular the window $[0,p^u]$ has $(\omega(u)+O(1/\log p))\,p^u/\log p$ points.

@@ -1,0 +1,165 @@
+\section{Introduction and results}\label{sec:intro}
+
+\subsection{Setting}
+Throughout, $p$ is a prime, $\ell$ denotes primes, $N=p\#=\prod_{\ell\le p}\ell$, and $\gamma$ is Euler's constant. A \emph{point} is an integer coprime to $N$, that is, a $p$-rough integer (all its prime factors exceed $p$). For real $a\le b$ we write $\pts{[a,b]}$ for the number of points in $[a,b]$. A \emph{window} is an interval $[x,x+y]$ with integers $x$ and $y\ge0$; $y$ is its \emph{length}. Let
+\[
+W_N(y)=\min_x\pts{[x,x+y]},\qquad M_N(y)=\max_x\pts{[x,x+y]},\qquad \mu_N(y)=(y+1)\,\varphi(N)/N
+\]
+be the least, the largest and the mean number of points of a window of length $y$, and for $u\ge1$ let
+\[
+\sigma^+(u)=\limsup_{p\to\infty}\frac{M_N(\floor{p^u})}{\mu_N(p^u)},\qquad\sigma^-(u)=\liminf_{p\to\infty}\frac{W_N(\floor{p^u})}{\mu_N(p^u)} .
+\]
+These are the normalised extremes of Granville and Lumley~\cite[\S2.2]{GL}; there the sieving limit is a real number $z$, which gives the same limits. The same function $W_N$ is studied in~\cite[Part~II]{Ho} through its change from $N$ to $qN$, where $q$ is the next prime, for windows of length up to a few hundred times $q$; here the length is a power $p^u$ with $u>1$.
+
+Let $\omega$ be Buchstab's function: $\omega(u)=1/u$ for $1\le u\le2$ and $(u\,\omega(u))'=\omega(u-1)$ for $u>2$, with $\omega$ continuous. The window $[0,p^u]$ contains $(\omega(u)+o(1))\,p^u/\log p=(e^\gamma\omega(u)+o(1))\,\mu_N(p^u)$ points. This is the basis of Maier's matrix method~\cite{Ma85}. Since a window with many (few) points contains shorter windows with proportionally many (few) points, it follows that
+\begin{equation}\label{eq:GL}
+\sigma^+(u)\ \ge\ e^\gamma\max_{v\ge u}\omega(v),\qquad \sigma^-(u)\ \le\ e^\gamma\min_{v\ge u}\omega(v)
+\end{equation}
+\cite[\S3.1]{GL}. For $1<u<1.50046\ldots$ Maier and Stewart~\cite{MS} found a smaller upper bound for $\sigma^-(u)$. For $\sigma^+$ nothing beyond~\eqref{eq:GL} seems to be known; Granville and Lumley write that ``it could be that $\sigma^+(A)=e^\gamma\max_{B\ge A}\omega(B)$''. From the other side the linear sieve gives $\sigma^+(u)\le e^\gamma(\omega(u)+\rho(u-1)/u)$ and $\sigma^-(u)\ge e^\gamma(\omega(u)-\rho(u-1)/u)$~\cite[\S\S2.2, 3]{GL}, with Dickman's function $\rho$ ($\rho=1$ on $[0,1]$, $s\rho'(s)=-\rho(s-1)$ for $s>1$, $\rho=0$ on $(-\infty,0)$); for instance $0\le\sigma^-(2)\le\frac12e^\gamma$ and $1.0101\le\sigma^+(2)\le e^\gamma$.
+
+The function $\omega$ has its minimum $\frac12$ at $u=2$, and $\omega'$ vanishes at $v_0<v_1<v_2<\dots$, where
+\[
+v_0=1+e^{w}=2.7632\ldots,\quad v_1=3.4697\ldots,\quad v_2=4.2175\ldots,\quad v_3=4.9949\ldots,
+\]
+and $w=0.56714\ldots$ is the solution of $we^w=1$; $\omega$ has local maxima at $v_0,v_2,\dots$ and local minima at $v_1,v_3,\dots$, and $\omega(v_0)=w$ is its largest value on $[2,\infty)$~\cite[Theorems~1 and~2, Table~1]{CG}. So the bounds~\eqref{eq:GL} are $e^\gamma\omega(u)$ for some $u$ and constant on the intervals in between.
+
+\subsection{Partially aligned windows}
+For $0<\theta<1$ put $z=p^\theta$, $Q_z=\prod_{z<\ell\le p}\ell$ and $P_z=N/Q_z$. If $X$ is a multiple of $Q_z$, then $X+t$ is a point only if $t$ has no prime factor in $(z,p]$: the window $[X-Y,X+Y]$ has the residues of a window at $0$ for the primes in $(z,p]$ only. Let
+\begin{equation}\label{eq:G}
+G(u,\theta)=\frac1\theta\Bigl(\rho\Bigl(\frac u\theta\Bigr)+\int_1^u\rho\Bigl(\frac{u-v}\theta\Bigr)\omega(v)\,dv\Bigr)=\frac1\theta\,\rho\Bigl(\frac u\theta\Bigr)+\int_0^{(u-1)/\theta}\rho(s)\,\omega(u-\theta s)\,ds .
+\end{equation}
+
+\begin{theorem}\label{thm:partial}
+Let $0<\theta<1$ be fixed and $Y=p^u$. Uniformly for $u$ in compact subsets of $(1,\infty)$, the mean of $\pts{[X-Y,X+Y]}$ over the multiples $X$ of $Q_z$ modulo $N$ is
+\[
+\bigl(G(u,\theta)+O(1/\log p)\bigr)\,2Y\varphi(N)/N .
+\]
+Consequently, for fixed $v\ge u>1$ and $0<\theta<1$, as $p\to\infty$,
+\[
+W_N(\floor{p^u})\le\bigl(G(v,\theta)+o(1)\bigr)\mu_N(p^u),\qquad M_N(\floor{p^u})\ge\bigl(G(v,\theta)+o(1)\bigr)\mu_N(p^u),
+\]
+and therefore $\sigma^-(u)\le G(v,\theta)\le\sigma^+(u)$.
+\end{theorem}
+
+By the second form of~\eqref{eq:G}, apart from a term that is negligible for small $\theta$, the partially aligned windows sample $\omega$ at the exponents $u-\theta s$ with the weight $\rho(s)$. Since $\int_0^\infty\rho=\int_0^\infty s\rho(s)\,ds=e^\gamma$,
+\begin{equation}\label{eq:Gzero}
+\lim_{\theta\to0^+}G(u,\theta)=e^\gamma\omega(u)\quad(u>1),\qquad\lim_{\theta\to0^+}\frac{G(u,\theta)-e^\gamma\omega(u)}\theta=-e^\gamma\omega'(u)\quad(u>1,\ u\ne2)
+\end{equation}
+(Proposition~\ref{prop:G}). So Theorem~\ref{thm:partial} contains~\eqref{eq:GL}, and a small $\theta$ moves the count against the sign of $\omega'(u)$: where $\omega$ decreases there are windows with more points than the window at $0$, and where it increases there are windows with fewer. For $1<u\le2$ and $\theta\ge u-1$ the function $G(u,\theta)=\theta^{-1}(\rho(u/\theta)+\log u)$ is that of Maier and Stewart, who use it for the minimum.
+
+\begin{corollary}\label{cor:sigma}
+For $u>1$ let $b^+(u)=\sup G(v,\theta)$ and $b^-(u)=\inf G(v,\theta)$ over $v\ge u$ and $0<\theta<1$. Then
+\[
+\sigma^+(u)\ \ge\ b^+(u)\ \ge\ e^\gamma\max_{v\ge u}\omega(v),\qquad\sigma^-(u)\ \le\ b^-(u)\ \le\ e^\gamma\min_{v\ge u}\omega(v).
+\]
+\begin{enumerate}
+\item[(a)] The first of the two right-hand inequalities is strict if $\omega'(u)<0$ and $\omega(u)=\max_{v\ge u}\omega(v)$, in particular for $u\in(1,v_0-1)\cup(v_0,v_2-1)$; the second is strict if $\omega'(u)>0$ and $\omega(u)=\min_{v\ge u}\omega(v)$, in particular for $u\in(2,v_1-1)$. Here $v_0-1=1.7632\ldots$, $v_1-1=2.4697\ldots$ and $v_2-1=3.2175\ldots$.
+\item[(b)] Numerically (by the computation described in the proof, without certified error bounds), among the $u\le v_2$ the inequality $b^+(u)>e^\gamma\max_{v\ge u}\omega(v)$ holds for $1<u<2.4054\ldots$ and for $v_0<u<4.0472\ldots$, and for no other $u$; among the $u\le v_3$ the inequality $b^-(u)<e^\gamma\min_{v\ge u}\omega(v)$ holds for $1<u<1.50046\ldots$, for $2<u<3.2318\ldots$ and for $v_1<u<4.866\ldots$, and for no other $u$. The end $4.866\ldots$ is the least precise: near it $e^\gamma\min_{v\ge u}\omega(v)-b^-(u)$ is below $2\cdot10^{-6}$.
+\item[(c)] $\sigma^+(2)\ge G(2,0.402)=1.08197\ldots$, against $e^\gamma\omega(v_0)=1.01012\ldots$ in~\eqref{eq:GL}; here $G(2,\theta)=\theta^{-1}\rho(2/\theta)+\int_0^{1/\theta}\rho(s)\,(2-\theta s)^{-1}\,ds$.
+\item[(d)] $\sigma^-(2+\delta)\le\frac12e^\gamma+\frac14e^\gamma\kappa_2\,\delta+O(\delta^2)$ as $\delta\to0^+$, where $\kappa_2=0.49251\ldots$ is defined in~\eqref{eq:kappa}; the bound~\eqref{eq:GL} is $\frac12e^\gamma+\frac14e^\gamma\delta+O(\delta^2)$.
+\end{enumerate}
+\end{corollary}
+
+Table~\ref{tab:sigma} gives sample values. The pairs $(v,\theta)$ at which $G$ attains $b^+(u)$ there all have $\theta<v-1$, outside the range of Proposition~\ref{prop:G}(b), where $G$ is the function of Maier and Stewart; for $v\ge2$ that range is empty. In~\cite[\S\S1.3--1.5]{GL} the constants $c_\pm=\sigma^\pm(2)$ govern the conjectures for the largest and the least number of primes in intervals of length $t(\log x)^2$ and for the largest gap between primes, $c_-^{-1}\log^2x$; it is suggested there that perhaps $c_+=e^\gamma\max_{v\ge2}\omega(v)$ and $c_-=\frac12e^\gamma$ (see Remark~\ref{rem:cpm}). By~(c) the first equality fails.
+
+\begin{table}[h]
+\centering
+\caption{The bounds of Corollary~\ref{cor:sigma} against~\eqref{eq:GL}. In brackets: the pair $(v,\theta)$ at which $G$ attains $b^\pm(u)$; ``$\theta\to0$'' means that the extremum is the limit~\eqref{eq:Gzero} at the given $v$. For $u=1.2$ and $1.5$ the bound $b^-(u)$ is that of Maier and Stewart.}\label{tab:sigma}
+\small
+\begin{tabular}{lllll}
+\toprule
+$u$ & $b^+(u)$ & $e^\gamma\max_{v\ge u}\omega(v)$ & $b^-(u)$ & $e^\gamma\min_{v\ge u}\omega(v)$\\
+\midrule
+$1.2$ & $1.5544$\ \ $(1.2,\,0.061)$ & $1.4842$ & $0.5707$\ \ $(1.2,\,0.373)$ & $0.8905$\\
+$1.5$ & $1.3253$\ \ $(1.5,\,0.176)$ & $1.1874$ & $0.8903$\ \ $(1.5,\,0.568)$ & $0.8905$\\
+$1.8$ & $1.1649$\ \ $(1.8,\,0.306)$ & $1.0101$ & $0.8905$\ \ $(2,\,\theta\to0)$ & $0.8905$\\
+$2.0$ & $1.0820$\ \ $(2,\,0.402)$ & $1.0101$ & $0.8905$\ \ $(2,\,\theta\to0)$ & $0.8905$\\
+$2.2$ & $1.0316$\ \ $(2.2,\,0.503)$ & $1.0101$ & $0.9286$\ \ $(2.2,\,0.129)$ & $0.9572$\\
+$2.5$ & $1.0101$\ \ $(v_0,\,\theta\to0)$ & $1.0101$ & $0.9673$\ \ $(2.5,\,0.282)$ & $0.9989$\\
+$3.0$ & $1.0083$\ \ $(3,\,0.148)$ & $1.0052$ & $0.9957$\ \ $(3,\,0.501)$ & $0.9989$\\
+$3.5$ & $1.0019$\ \ $(3.5,\,0.381)$ & $1.0001$ & $0.99887$\ \ $(3.5,\,0.020)$ & $0.99888$\\
+$4.0$ & $1.00015$\ \ $(4,\,0.571)$ & $1.00011$ & $0.99950$\ \ $(4,\,0.268)$ & $0.99999$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Maier's method transfers these counts to primes (Section~\ref{sec:primes}).
+
+\begin{corollary}\label{cor:maier}
+For every $\lambda>1$,
+\begin{align*}
+\limsup_{x\to\infty}\frac{\pi(x+(\log x)^\lambda)-\pi(x)}{(\log x)^{\lambda-1}}\ \ge\ b^+(\lambda),\qquad
+\liminf_{x\to\infty}\frac{\pi(x+(\log x)^\lambda)-\pi(x)}{(\log x)^{\lambda-1}}\ \le\ b^-(\lambda).
+\end{align*}
+\end{corollary}
+
+With the right-hand sides of~\eqref{eq:GL} in place of $b^\pm(\lambda)$ these are the bounds given by Maier's method~\cite{Ma85} (\emph{Maier's constants}, computed in~\cite{CG}; see also~\cite{MS} and~\cite[\S3.1]{GL}), and for $1<\lambda<1.50046\ldots$ the second bound is that of~\cite{MS}. By Corollary~\ref{cor:sigma}(a), and numerically by~(b), the first bound exceeds Maier's constant for $1<\lambda<2.405$ and $v_0<\lambda<4.047$, and the second is below it for $2<\lambda<3.231$ (and, by a small amount, for $v_1<\lambda<4.866$); for instance the upper limit is at least $1.3253$ at $\lambda=1.5$ and $1.0819$ at $\lambda=2$, against $1.1874$ and $1.0101$.
+
+\subsection{Aligned windows and the critical points of \texorpdfstring{$\omega$}{omega}}
+For a fixed $K\ge1$ let $Q_K=\prod_{K<\ell\le p}\ell$, and for a fixed $A\ge0$ call a window of length $y$ \emph{$K$-aligned} if its centre lies within $Ay$ of a multiple of $Q_K$. Examples are the windows near $0$ ($K=1$), near $N/2$ ($K=2$) and near $N/6$ ($K=3$).
+
+\begin{theorem}\label{thm:aligned}
+Let $K\ge1$ and $A\ge0$ be fixed.
+\begin{enumerate}
+\item[(a)] Uniformly for $u$ in compact subsets of $(1,\infty)$ and for the $K$-aligned windows $w$ of length $y\in[p^u,2p^u]$, we have $\pts{w}=(e^\gamma\omega(u)+o(1))\,\mu_N(y)$ as $p\to\infty$.
+\item[(b)] Let $u>1$ and $y=\floor{p^u}$. If $u\ne2$ and $\omega'(u)\ne0$, then for all large $p$ no $K$-aligned window of length $y$ has $W_N(y)$ points, and none has $M_N(y)$ points. If $\omega$ has a strict local minimum at $u$, none has $M_N(y)$ points; if $\omega$ has a strict local maximum at $u$, none has $W_N(y)$ points.
+\end{enumerate}
+\end{theorem}
+
+So windows that differ from a window at $0$ in the residues of boundedly many primes can be extremal for large $p$ only at the critical points of $\omega$: minimal at most for $u=2,v_1,v_3,\dots$, where $\omega$ has a local minimum, and maximal at most for $u=v_0,v_2,\dots$. Whether they are minimal at $u=2$, even to first order, is the question whether $\sigma^-(2)=\frac12e^\gamma$.
+
+Among the $K$-aligned windows the count depends on the centre at second order. Let $S$ be a finite set of primes and, for $p>\max S$, let $X_S$ be an integer with $X_S\not\equiv0\pmod\ell$ for $\ell\in S$ and $X_S\equiv0\pmod\ell$ for the other primes $\ell\le p$; for instance $X_\emptyset=0$, $X_{\{2\}}=N/2$, $X_{\{2,3\}}=\pm N/6$. Put $c_X(Y)=\pts{[X-Y,X+Y]}$.
+
+\begin{theorem}\label{thm:centres}
+Let $L_S=\sum_{\ell\in S}\ell\log\ell/(\ell-1)^2$. Uniformly for $Y=p^u$ with $u$ in a compact subset of $(1,2)\cup(2,\infty)$, as $p\to\infty$,
+\[
+c_{X_S}(Y)-c_0(Y)=-\bigl(2L_S\,\omega'(u)+O(1/\log p)\bigr)\frac{Y}{\log^2p}.
+\]
+\end{theorem}
+
+Thus the centres are ordered by $L_S$, in the direction given by the sign of $\omega'(u)$: for $2<u<v_0$ the windows at $N/2$ have fewer points than those at $0$ ($L_{\{2\}}=2\log2$), those at $N/6$ fewer still ($L_{\{2,3\}}=2\log2+\frac34\log3$), and for $1<u<2$ and $v_0<u<v_1$ the order is reversed. Theorem~\ref{thm:centres} is the second-order form of~\eqref{eq:Gzero}: there all primes up to $p^\theta$ are moved, here the primes in $S$.
+
+\subsection{The exponent \texorpdfstring{$2$}{2}}
+At $u=2$ the two cases of Theorem~\ref{thm:centres} meet, and the comparison of the centres depends on $C=y/p^2$. Let $\cM_S$ be the set of positive integers all of whose prime factors lie in $S$ and, for $m\in\cM_S$ and $\sigma>0$,
+\begin{equation}\label{eq:wS}
+\begin{gathered}
+w_S(m)=\frac1m\prod_{\ell\in S,\ \ell\nmid m}\frac{\ell-2}{\ell-1},\qquad K_S(\sigma)=\sum_{m\in\cM_S}w_S(m)\,\bigl|\log\sigma-\log m\bigr|,\\
+\cJ_S(s,C)=\int_s^{s+C}K_S(|\sigma|)\,d\sigma\qquad(s\in\mathbb R,\ C>0).
+\end{gathered}
+\end{equation}
+Then $\sum_mw_S(m)=1$ and $\sum_mw_S(m)\log m=L_S$; for $S=\emptyset$, $K_\emptyset(\sigma)=|\log\sigma|$, and for $S=\{2\}$, $K_{\{2\}}(\sigma)=\sum_{j\ge1}2^{-j}|\log\sigma-j\log2|$. Let $U=p^2/(4\log^2p)$.
+
+\begin{theorem}\label{thm:two}
+\begin{enumerate}
+\item[(a)] Let $S$ and $\Sigma_0>0$ be fixed. Uniformly for $|s|,|s+C|\le\Sigma_0$,
+\[
+\pts{[X_S+sp^2,\ X_S+(s+C)p^2]}=\frac{Cp^2}{2\log p}+U\,\cJ_S(s,C)+O\Bigl(\frac{p^2}{\log^3p}\Bigr).
+\]
+\item[(b)] Let $C>0$ be fixed and $y=Cp^2+O(1)$. As $p\to\infty$,
+\[
+W_N(y)\ \le\ \frac{Cp^2}{2\log p}+\bigl(E(C)+o(1)\bigr)\,U,\qquad E(C)=\inf_{S,\,s,\,0<\alpha\le1}\alpha^2\,\cJ_S\bigl(s,C/\alpha^2\bigr),
+\]
+and $E(C)/C$ is non-decreasing.
+\end{enumerate}
+\end{theorem}
+
+All windows in~(a) agree to first order, $\frac12e^\gamma\mu_N(y)$, and the cost $\cJ_S$ decides between them. The factor $\alpha$ comes from windows that are aligned as in~(a) for a smaller prime $p'\approx\alpha p$ and have suitable residues for the primes in $(p',p]$ (Lemma~\ref{lem:rescale}). Table~\ref{tab:env} lists the windows with the least cost that we found: a window around $p^2$ for $C<3.19$, the central window at $0$ up to $C=7.52$, a window ending before $N/2$ up to $C=12.94$, then central windows at $N/2$, $\pm N/6$, $kN/30$, $kN/210,\dots$, with changes at $C=46.87$, $120.45$, $215.96,\dots$; on $(3.19,4)$ and $(12.94,16)$ the rescaled windows are better. The gain over the best window near $0$ is $2.0\,U$ at $C=13.2$ and $138\,U$ at $C=100$. As $C\to\infty$ the shifted primes of the best central windows that we found are those up to about $(C/11)^{1/m_0}$ with $m_0=1.4003\ldots$, and the cost per unit length drops from $(1+o(1))\log C$ to $(\kappa_2+o(1))\log C$, where
+\begin{equation}\label{eq:kappa}
+\int_0^{m_0}s\rho(s)\,ds=\tfrac12e^\gamma,\qquad\kappa_2=2e^{-\gamma}\!\int_0^{m_0}\rho(s)\,ds-1=0.4925144\ldots .
+\end{equation}
+In the normalisation of Banks, Ford and Tao~\cite{BFT} this reads as follows. Let $W_y$ be the least number of integers in $[0,y]$ that remain when one residue class $a_\ell$ modulo $\ell$ is removed for each prime $\ell\le(y/\log y)^{1/2}$, the minimum being over all choices of the classes~\cite[(1.11)]{BFT}. The bounds $4y\log_2y/\log^2y\lesssim W_y\le y/\log y+O(y\log_2y/\log^2y)$ are known~\cite[(1.12)]{BFT}, the upper one from the classes $a_\ell=0$, and to improve them is the first open problem of~\cite[\S1.7]{BFT}.
+
+\begin{corollary}\label{cor:BFT}
+As $y\to\infty$,
+\[
+W_y\ \le\ \frac y{\log y}+\bigl(1+\kappa_2+o(1)\bigr)\frac{y\log_2y}{\log^2y},\qquad 1+\kappa_2=1.4925144\ldots,
+\]
+whereas the classes $a_\ell=0$ leave $y/\log y+(2+o(1))\,y\log_2y/\log^2y$ integers in $[0,y]$.
+\end{corollary}
+
+This concerns the second term only. Whether $W_y\sim y/\log y$ is the main open question; it would follow from $\sigma^-(2)=\frac12e^\gamma$, and none of our constructions gives less than $\frac12e^\gamma$ at $u=2$. Both would fail if there were infinitely many exceptional zeros: then $\sigma^-(2)=0$~\cite[\S3]{GL} and $\liminf_{y\to\infty}W_y\log y/y=0$~\cite[Theorem~2.2]{BFT}.
+
+\subsection{Remarks}
+All results are constructions: they bound $W_N$ from above and $M_N$ from below, unconditionally. The proofs rest on an asymptotic formula for the integers without prime factors up to $p$ in residue classes to a fixed modulus, valid up to $p^k$ with an error term $O(x\,e^{-c\sqrt{\log p}})$ (Lemma~\ref{lem:rough}); the second-order statements need this precision. The limits are approached slowly, with relative errors of order $1/\log p$ and large constants; we give exact counts for comparison (Tables~\ref{tab:centres} and~\ref{tab:finite}).
+
+The scripts that produce the numerical values of this paper are available at \url{https://github.com/hojka1987t-dot/sieved-intervals-extreme-counts}. The manuscript was prepared and the scripts were written with the assistance of Claude (Anthropic).

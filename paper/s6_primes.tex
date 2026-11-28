@@ -1,0 +1,40 @@
+\section{Primes}\label{sec:primes}
+
+Following Maier~\cite{Ma85}, call $q>1$ a \emph{good modulus} if $L(s,\chi)\ne0$ for all characters $\chi$ modulo $q$ and all $s=\sigma+it$ with $\sigma>1-c_1/\log(q(|t|+1))$. There is an absolute constant $c_1>0$ for which $N=p\#$ is a good modulus for infinitely many $p$~\cite[Lemma~1]{Ma85}; we fix such a $c_1$ and call these $p$ \emph{good}. For a window $w=[s,s+y]$ and $D\ge1$ put $x_0=N^D$ and let $A_D(w)$ be the mean, over $N^{D-1}\le m<2N^{D-1}$, of the number of primes in $[mN+s,\,mN+s+y]$.
+
+\begin{lemma}\label{lem:transfer}
+There are absolute constants $c,D_0>0$ such that for good $p$, $D\ge D_0$ and every window $w=[s,s+y]$ with $|s|,y\le N$,
+\[
+A_D(w)=\kappa\,\pts w\,\bigl(1+O(\eta_D)\bigr),\qquad\kappa=\frac{\li(2x_0)-\li(x_0)}{\varphi(N)\,N^{D-1}}=\frac{N/\varphi(N)}{\log x_0}\Bigl(1+O\Bigl(\frac1{\log x_0}\Bigr)\Bigr),
+\]
+where $\eta_D=e^{-cD}+e^{-c\sqrt{Dp}}$.
+\end{lemma}
+
+\begin{proof}
+An integer $mN+t$ with $t$ not coprime to $N$ has a common factor with $N$ and exceeds $p$, so it is composite. For each point $b\in w$ the number of $m$ with $mN+b$ prime is $\pi(2x_0+b;N,b)-\pi(x_0+b;N,b)$. By Gallagher's prime number theorem for arithmetic progressions~\cite{Ga} (cf.~\cite[Lemma~2]{Ma85}), for a good modulus $q$, $\gcd(b,q)=1$ and $x\ge q^{D_0}$,
+\[
+\psi(x;q,b)=\frac{x}{\varphi(q)}\Bigl(1+O\bigl(e^{-c\log x/\log q}+e^{-c\sqrt{\log x}}\bigr)\Bigr),
+\]
+where $\psi(x;q,b)$ is the sum of the von Mangoldt function $\Lambda(n)$ over the $n\le x$ with $n\equiv b\pmod q$. With $q=N$ and $x_0\le x\le2x_0+N$ we have $\log x/\log N\ge D$ and $\log x\ge D\sum_{\ell\le p}\log\ell\gg Dp$. Partial summation gives $\pi(2x_0+b;N,b)-\pi(x_0+b;N,b)=(\li(2x_0)-\li(x_0))(1+O(\eta_D))/\varphi(N)$ uniformly in $b$, and summing over the points of $w$ gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:maier}]
+Let $v\ge\lambda$, $0<\theta<1$ and $\varepsilon>0$, and fix $D\ge D_0$ so large that the term $O(\eta_D)$ of Lemma~\ref{lem:transfer} is at most $\varepsilon$ for all large $p$. Let $p$ be good, $x_0=N^D$ and $2Y=\floor{(\log x_0)^v}$; then $\log Y/\log p\to v$. By Theorem~\ref{thm:partial} and Lemma~\ref{lem:transfer}, the mean number of primes in the intervals $[mN+X-Y,mN+X+Y]$, over the multiples $X\in[0,N)$ of $Q_z$ and over $N^{D-1}\le m<2N^{D-1}$, is $(G(v,\theta)+O(\varepsilon)+o(1))\,2Y/\log x_0$. So some of these intervals contain at least, and some at most, this number of primes. They lie in $[x_0-Y,3x_0]$. Let $h=\floor{(\log x_0)^\lambda}$. Covering such an interval by $\ceil{2Y/h}$ intervals of length $h$, respectively taking $\floor{2Y/(h+1)}$ disjoint intervals of length $h$ inside it, we get an interval $[x,x+h]$ with at least, respectively at most, $(G(v,\theta)+O(\varepsilon)+o(1))\,h/\log x_0$ primes, and $\log x=\log x_0+O(1)$. Since $|(\log x)^\lambda-h|\ll(\log x_0)^{\lambda-1}$, and an interval of length $H\ge2$ contains at most $2H/\log H$ primes~\cite{MV}, the intervals $[x,x+(\log x)^\lambda]$ and $[x,x+h]$ differ by $o((\log x)^{\lambda-1})$ primes. Letting $p\to\infty$ through the good primes and then $\varepsilon\to0$ gives the claims.
+\end{proof}
+
+\begin{theorem}\label{thm:primes}
+Let $S$ be a finite set of primes, $Y=p^u$, and let $A_D(X)$ denote $A_D([X-Y,X+Y])$. There is an absolute constant $C_0$ such that for $D\ge C_0\log\log p$, uniformly for $u$ in a compact subset of $(1,2)\cup(2,\infty)$, as $p\to\infty$ through the good primes,
+\[
+A_D(X_S)-A_D(0)=-\bigl(2L_S\,e^\gamma\omega'(u)+O(1/\log p)\bigr)\frac{Y}{\log p\,\log x_0}.
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:transfer}, $A_D(X)=\kappa\,c_X(Y)(1+O(\eta_D))$, and $\eta_D\le2(\log p)^{-2}$ for $C_0\ge2/c$ and large $p$. Since $c_X(Y)\ll Y/\log p$, the difference is $\kappa$ times that of Theorem~\ref{thm:centres} up to $O(\kappa\,Y/\log^3p)$, and $\kappa=e^\gamma\log p\,(1+O(1/\log p))/\log x_0$ by Mertens' theorem.
+\end{proof}
+
+So among the intervals of length $2Y\approx2(\log x_0/D)^u$ centred at $mN+X_S$, those with larger $L_S$ contain on average fewer primes when $\omega'(u)>0$ and more when $\omega'(u)<0$; for $S=\{2\}$ and $S=\{2,3\}$ these are the intervals centred at odd multiples of $N/2$ and at $mN\pm N/6$. In the same way Theorem~\ref{thm:two} transfers to the intervals of length $Cp^2\approx C(\log x_0/D)^2$, with $\kappa\,U$ in place of $U$.
+
+\begin{remark}[the constants $c_\pm$]\label{rem:cpm}
+In~\cite{GL} the constants $c_\pm=\sigma^\pm(2)$ enter the conjectures for the largest and the least number of primes in intervals of length $t\log^2x$ near $x$, and $c_-^{-1}\log^2x$ is the conjectured size of the largest gap between primes up to $x$~\cite[\S\S1.3--1.5]{GL}. There $c_+\ge1.015\ldots$ and $c_-\le\frac12e^\gamma$ are known, it is suggested that perhaps both should be equalities, and the values $1.015$ and $0.8905$ are used in the comparison with data up to $x=10^{12}$; the exact value of the former bound is $e^\gamma\omega(v_0)=1.0101\ldots$. By Corollary~\ref{cor:sigma}(c), $c_+\ge1.0819$. For $c_-$ our constructions give nothing below $\frac12e^\gamma$: by Proposition~\ref{prop:G}(c), $G(2,\theta)=\frac12e^\gamma+\frac14e^\gamma\theta+O(\theta^2)$, numerically $G(2,\theta)>\frac12e^\gamma$ for all $0<\theta<1$, and Section~\ref{sec:two} concerns the second-order term.
+\end{remark}

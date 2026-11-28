@@ -1,0 +1,125 @@
+\section{The exponent \texorpdfstring{$2$}{2}}\label{sec:two}
+
+\subsection{Second-order counting}
+Let $Z$ be a random positive integer with $E\,Z^{1/2}<\infty$, and put
+\[
+K_Z(\sigma)=E\,\bigl|\log\sigma-\log Z\bigr|\quad(\sigma>0),\qquad F_Z(x)=\int_0^xK_Z(\sigma)\,d\sigma,\qquad H_Z(T)=E\bigl[Z\,B(T/Z,p)\bigr].
+\]
+
+\begin{lemma}\label{lem:core}
+Uniformly in $Z$ and in $0<\sigma\le p^{1/2}$,
+\[
+H_Z(\sigma p^2)=\frac{\sigma p^2}{2\log p}+U\,F_Z(\sigma)+O\Bigl(\frac{\sigma p^2}{\log^3p}\bigl(1+\log^2\sigma+E\log^2Z\bigr)+\frac{\sigma^{1/2}p^{3/2}}{\log p}\,E\,Z^{1/2}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:scale}, $H_Z(T)=\int_0^TE\,g_p(t/Z)\,dt$. Let $t=\tau p^2$ with $0<\tau\le p^{1/2}$, and for an integer $m\ge1$ let $x_m=(\log\tau-\log m)/\log p$, so that $g_p(t/m)=\omega(2+x_m)/\log p$ and $x_m\le1$. If $m\ge\tau p$ then $g_p(t/m)=0$. If $m<\tau p$ then $-1<x_m\le1$, and $|\omega(2+x)-\frac12-\frac14|x||\le\frac12x^2$ for $|x|\le1$ (for $-1\le x\le0$ the left side is $x^2/(4(2+x))$, and for $0\le x\le1$ it is $(4(x-\log(1+x))+x^2)/(4(2+x))\le\frac38x^2$). Hence
+\[
+E\,g_p(\tau p^2/Z)=\frac1{2\log p}\Bigl(1+\frac{K_Z(\tau)}{2\log p}\Bigr)+O\Bigl(\frac{\log^2\tau+E\log^2Z}{\log^3p}\Bigr)-\frac1{\log p}\,E\Bigl[\tfrac12+\tfrac14|x_Z|\,;\ Z\ge\tau p\Bigr].
+\]
+For $m\ge\tau p$ we have $\frac12+\frac14|x_m|\le(m/\tau p)^{1/2}$, so the last term is $O\bigl((\tau p)^{-1/2}E\,Z^{1/2}/\log p\bigr)$. Integrating over $0<\tau\le\sigma$, with $dt=p^2\,d\tau$, gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}(a)]
+Let $Z_S$ have the distribution $w_S$ on $\cM_S$. Then $K_{Z_S}=K_S$, and $H_{Z_S}(T)=\sum_mc_S(m)\,B(T/m,p)=H_S(T)$ is the main term of Proposition~\ref{prop:decomp}. Put $F_S=F_{Z_S}$. By Proposition~\ref{prop:decomp} and Lemma~\ref{lem:core}, the number of $t\in(0,\sigma p^2]$ with $X_S+t$ a point, and the number of such $t\in[-\sigma p^2,0)$, are $\sigma p^2/(2\log p)+U\,F_S(\sigma)+O(p^2/\log^3p)$, uniformly for $0\le\sigma\le\Sigma_0$. The window count follows, since $\int_s^{s+C}K_S(|\sigma|)\,d\sigma=\tilde F_S(s+C)-\tilde F_S(s)$ with $\tilde F_S(x)=\sgn(x)\,F_S(|x|)$.
+\end{proof}
+
+Since $\int_0^x|\log(\sigma/m)|\,d\sigma$ equals $x(1-\log(x/m))$ for $x\le m$ and $2m+x\log(x/m)-x$ for $x\ge m$, \eqref{eq:wsum} gives
+\begin{equation}\label{eq:FS}
+F_S(x)=x\,(1-\log x+L_S)+2\sum_{m\in\cM_S,\ m\le x}w_S(m)\,\bigl(m-x+x\log(x/m)\bigr).
+\end{equation}
+For instance $F_\emptyset(x)=x(1-\log x)$ for $x\le1$ and $F_\emptyset(x)=x\log x-x+2$ for $x\ge1$. For $S=\{2\}$ the weights are $w(2^j)=2^{-j}$, $j\ge1$; then $K_{\{2\}}(\sigma)$ equals $\log(4/\sigma)$, $\log2$, $\frac12\log\sigma$ and $\frac34\log(\sigma/2)$ on $(0,2]$, $[2,4]$, $[4,8]$ and $[8,16]$, and $F_{\{2\}}(8)=12\log2$.
+
+\subsection{The upper bound for \texorpdfstring{$W_N$}{W\_N}}
+
+\begin{lemma}[rescaling]\label{lem:rescale}
+Let $p'\le p$ be primes and $N'=p'\#$. For every $y\ge0$,
+\[
+W_N(y)\ \le\ W_{N'}(y)\prod_{p'<\ell\le p}\Bigl(1-\frac1\ell\Bigr),\qquad M_N(y)\ \ge\ M_{N'}(y)\prod_{p'<\ell\le p}\Bigl(1-\frac1\ell\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $[x,x+y]$ contain $W_{N'}(y)$ integers coprime to $N'$. When $\tilde x$ runs over the residues modulo $N$ with $\tilde x\equiv x\pmod{N'}$, its classes modulo the primes $\ell\in(p',p]$ are independent and uniformly distributed. So if $x+t$ is coprime to $N'$, then $\tilde x+t$ is coprime to $N$ for the proportion $\prod_{p'<\ell\le p}(1-1/\ell)$ of the $\tilde x$, and otherwise for none. Hence the mean of $\pts{[\tilde x,\tilde x+y]}$ over $\tilde x$ is the right-hand side, and some $\tilde x$ gives at most the mean. The same argument applies to the maximum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}(b)]
+Fix $S$, $s$ and $0<\alpha\le1$, let $p'$ be the largest prime $\le\alpha p$ and $N'=p'\#$; then $y=(C/\alpha^2+o(1))\,p'^2$. By part~(a) for $p'$, there is a window of length $y$ with $y/(2\log p')+(\cJ_S(s,C/\alpha^2)+o(1))\,p'^2/(4\log^2p')$ integers coprime to $N'$. By Mertens' theorem with the error term of the prime number theorem, the product in Lemma~\ref{lem:rescale} is $(\log p'/\log p)(1+O(e^{-c\sqrt{\log p}}))$. Since $\log p'=\log p+O(1)$, the lemma gives $W_N(y)\le Cp^2/(2\log p)+(\alpha^2\cJ_S(s,C/\alpha^2)+o(1))\,U$. Finally $E(C)/C=\inf_{C'\ge C}m(C')/C'$ with $m(C')=\inf_{S,s}\cJ_S(s,C')$, which is non-decreasing in $C$.
+\end{proof}
+
+Table~\ref{tab:env} gives the least cost $E^*(C)\ge E(C)$ that we found. We minimised $\cJ_S(s,C)$ over all $s$ for $S=\emptyset$, $\{2\}$, $\{2,3\}$ and $\{2,3,5\}$, took the central windows ($s=-C/2$) for the other subsets of $\{2,3,5,7\}$ and for the sets $S_\ell$ of all primes up to $\ell$, $11\le\ell\le59$, and applied the rescaling, on a grid of step $0.05$ up to $C=20$ and of step $1$ up to $C=1200$. For $S=\emptyset$ the best windows are $[\nu,\nu+C]\,p^2$ with $\nu(\nu+C)=1$, which lies around $p^2$, and the central window $[-\frac C2,\frac C2]\,p^2$, with the costs in the first and third rows of the table. For $S=\{2\}$ they are the window $[N/2-(\nu+C)p^2,\,N/2-\nu p^2]$ with $K_{\{2\}}(\nu)=K_{\{2\}}(\nu+C)$, $0<\nu<2$, which ends before $N/2$, and the central window. The cost per unit length of the best of these windows increases with $C$ except on $(3.30,4)$, where it is $2F_\emptyset(C/2)/C$ and decreases to $\log2$, and on $(13.24,16)$, where it is $2F_{\{2\}}(C/2)/C$ and decreases to $\frac32\log2$; this is where the rescaling of Lemma~\ref{lem:rescale} gains, with windows that are central for a prime $p'=\frac12\sqrt C\,p$, respectively $p'=\frac14\sqrt C\,p$. So for $3.19<C<4$ and for $12.94<C<16$ no window near $0$ or $N/2$ is minimal for large $p$.
+
+\begin{table}[h]
+\centering
+\caption{The least cost $E^*(C)$ found (see the text), in units of $U=p^2/(4\log^2p)$, and the windows attaining it. $S_\ell$ is the set of primes up to $\ell$; $F_S$ is given by~\eqref{eq:FS}. Below: sample values, and the least cost $E_0(C)=\min_s\cJ_\emptyset(s,C)$ of a window near $0$.}\label{tab:env}
+\small
+\begin{tabular}{lll}
+\toprule
+$C$ & window & $E^*(C)$\\
+\midrule
+$(0,\,3.1908)$ & $[\nu,\nu+C]\,p^2$ at $0$, $\nu(\nu+C)=1$ & $C\log\frac{C+\sqrt{C^2+4}}2-\sqrt{C^2+4}+2$\\
+$(3.1908,\,4)$ & central at $0$ for $p'=\frac12\sqrt C\,p$, rescaled & $C\log2$\\
+$(4,\,7.5201)$ & central at $0$ & $C\log\frac C2-C+4$\\
+$(7.5201,\,12.9351)$ & ending $\nu p^2$ before $N/2$ & $F_{\{2\}}(\nu+C)-F_{\{2\}}(\nu)$\\
+$(12.9351,\,16)$ & central at $N'/2$ for $p'=\frac14\sqrt C\,p$, rescaled & $\frac32\,C\log2$\\
+$(16,\,46.869)$ & central at $N/2$ & $2F_{\{2\}}(C/2)$\\
+$(46.869,\,120.448)$ & central at $\pm N/6$ & $2F_{S_3}(C/2)$\\
+$(120.448,\,215.963)$ & central at $kN/30$, $\gcd(k,30)=1$ & $2F_{S_5}(C/2)$\\
+$(215.963,\,360.495)$ & central at $kN/210$, $\gcd(k,210)=1$ & $2F_{S_7}(C/2)$\\
+$(360.495,\,490.768)$ & central at $kN/2310$, $\gcd(k,2310)=1$ & $2F_{S_{11}}(C/2)$\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+$C$ & $1$ & $4$ & $8$ & $13.2367$ & $16$ & $30$ & $60$ & $100$ & $200$ & $500$\\
+\midrule
+$E^*(C)$ & $0.245$ & $2.773$ & $6.983$ & $13.762$ & $16.636$ & $34.84$ & $84.24$ & $157.22$ & $367.5$ & $1104.1$\\
+$E_0(C)$ & $0.245$ & $2.773$ & $7.090$ & $15.779$ & $21.271$ & $55.24$ & $148.07$ & $295.20$ & $725.0$ & $2264.7$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The sequence of centres}
+For $C\ge16$ the best windows found are central, at centres $X_{S_\ell}$ with more and more shifted primes: the central costs $2F_{S_\ell}(C/2)$ of consecutive sets cross at
+\[
+C_3=46.869,\quad C_5=120.448,\quad C_7=215.963,\quad C_{11}=360.495,\quad C_{13}=490.768,\ \dots
+\]
+The weights $w_S$ explain the growth of this sequence. For $S=S_\ell$ the distribution of $\log Z_S/\log\ell$ tends, as $\ell\to\infty$, to that of the variable $V$ of Proposition~\ref{prop:G} (cf.\ Lemma~\ref{lem:dickman}). So for $\sigma=\ell^a$ with $a$ fixed, adding the prime $\ell$ to $S$ changes $K_S(\sigma)$ by $(E|a-1-V|-E|a-V|+o(1))\log\ell/\ell$, and $E|a-1-V|-E|a-V|$ changes sign from $+$ to $-$ at $a=m_0$. Numerically, for the primes $1000<\ell\le3191$ the switches satisfy $10.77\le C_\ell/\ell^{m_0}\le11.10$. Thus in the best central windows of length $Cp^2$ that we found, the shifted primes are those up to about $(C/11)^{1/m_0}$. This agrees with Proposition~\ref{prop:G}(c), where the best $\theta$ for $u=2+\delta$ is $\delta/m_0$: there $p^\theta=(p^\delta)^{1/m_0}$ and $p^\delta=y/p^2$.
+
+At accessible $p$ the switches lie well above their limits, because the remainders in Theorem~\ref{thm:two}(a) are of order $U/\log p$ with large constants. For instance, by a computation with the main terms $H_S$ for $p$ up to $10^{96}$, the remainders in Theorem~\ref{thm:two}(a) for the central windows of length $60p^2$ at $N/2$ and at $N/6$ differ by about $120\,U/\log p$, against the difference $5.84\,U$ of their costs; so at $C=60$ the window at $N/6$ has fewer points only when $\log p$ exceeds about $21$.
+
+\subsection{Large \texorpdfstring{$C$}{C}}
+For $K\ge2$ let $\bar Z_K$ be the random integer with $P(\bar Z_K=m)=m^{-1}\prod_{\ell\le K}(1-1/\ell)$ for the $m$ without prime factors larger than $K$. By~\eqref{eq:exactmean} with $z=K$ and Lemma~\ref{lem:rough}, for $1\le Y\le p^3$ the mean of $\pts{[X-Y,X+Y]}$ over the multiples $X$ of $Q_K$ is
+\begin{equation}\label{eq:meanK}
+2H_{\bar Z_K}(Y)+O\bigl(Y\,e^{-c\sqrt{\log p}}+\Psi(Y,K)\bigr),
+\end{equation}
+with an absolute implied constant. This is the mean of the counts at the centres $X_S$, $S\subseteq S_K$, and the form that Theorem~\ref{thm:partial} takes for a fixed threshold $z=K$ in place of $p^\theta$.
+
+\begin{lemma}\label{lem:dickman}
+As $K\to\infty$, $\log\bar Z_K/\log K$ converges in distribution to $V$, and $E\log^2\bar Z_K\ll\log^2K$. Consequently, if $C\to\infty$ and $K$ is the largest prime up to $C^{1/m_0}$, then $2F_{\bar Z_K}(C/2)=(\kappa_2+o(1))\,C\log C$.
+\end{lemma}
+
+\begin{proof}
+The exponents of the primes $\ell\le K$ in $\bar Z_K$ are independent and geometrically distributed, with mean $1/(\ell-1)$ and variance $\ell/(\ell-1)^2$. So $E\log\bar Z_K=\sum_{\ell\le K}\log\ell/(\ell-1)\le\log K+O(1)$, and the variance of $\log\bar Z_K$ is $\sum_{\ell\le K}\ell\log^2\ell/(\ell-1)^2\ll\log^2K$. For $s\ge0$,
+\[
+E\,\bar Z_K^{-s/\log K}=\prod_{\ell\le K}\frac{1-\ell^{-1}}{1-\ell^{-1-s/\log K}}\ \longrightarrow\ \exp\Bigl(-\int_0^1\bigl(1-e^{-st}\bigr)\frac{dt}t\Bigr)=e^{-\gamma}\int_0^\infty\rho(v)\,e^{-sv}\,dv
+\]
+by Mertens' theorem and the formula for the Laplace transform of $\rho$~\cite[\S III.5]{Te}; this is the convergence in distribution. For the last claim let $x=C/2$ and $a=\log x/\log K$, so that $a\to m_0$. We have $F_Z(x)=xK_Z(x)-\int_0^x\sigma K_Z'(\sigma)\,d\sigma$ and $|\sigma K_Z'(\sigma)|\le1$, hence $F_{\bar Z_K}(x)=x\,\log K\cdot E\,|a-\log\bar Z_K/\log K|+O(x)$. By the convergence in distribution and the bound for the second moments, the expectation tends to $E|m_0-V|=m_0\kappa_2$, and $\log K=(1/m_0+o(1))\log C$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:BFT}]
+Let $p$ be the largest prime up to $(y/\log y)^{1/2}$ and $N=p\#$. By the Chinese remainder theorem $W_y=W_N(\floor y)$. Put $C=y/p^2$; then $C=(1+o(1))\log y$, $\log C=(1+o(1))\log_2y$ and $2\log p=\log y-\log_2y+o(1)$, so that
+\[
+\frac y{2\log p}=\frac y{\log y}+(1+o(1))\frac{y\log_2y}{\log^2y},\qquad U\,C\log C=(1+o(1))\frac{y\log_2y}{\log^2y}.
+\]
+Let $K$ be the largest prime up to $C^{1/m_0}$ and $Y=\ceil{y/2}$. Then $E\,\bar Z_K^{1/2}\le\prod_{\ell\le K}(1-\ell^{-1/2})^{-1}=p^{o(1)}$ and $\Psi(Y,K)\le(1+\log Y/\log2)^K=p^{o(1)}$, because $K\le(3\log p)^{1/m_0}$. By~\eqref{eq:meanK} and Lemmas~\ref{lem:core} and~\ref{lem:dickman}, the mean of $\pts{[X-Y,X+Y]}$ over the multiples $X$ of $Q_K$ is
+\[
+\frac y{2\log p}+U\,\bigl(2F_{\bar Z_K}(C/2)+o(C\log C)\bigr)=\frac y{2\log p}+(\kappa_2+o(1))\,U\,C\log C,
+\]
+and $W_N(\floor y)$ is at most this mean. For the classes $a_\ell=0$ the remaining integers in $[0,y]$ are $1$ and the $n\le y$ with $P^-(n)>p$; by Lemma~\ref{lem:rough} and Lemma~\ref{lem:core} with $Z=1$ there are $y/(2\log p)+U\,(F_\emptyset(C)+o(C\log C))$ of them, and $F_\emptyset(C)=C\log C-C+2$.
+\end{proof}
+
+The limit in Lemma~\ref{lem:dickman} is approached slowly and from below: for $C=10^2$, $10^3$ and $10^6$ the least value of $2F_{\bar Z_K}(C/2)$ over $K$ is $0.42$, $0.43$ and $0.46$ times $C\log C$ (with the primes up to $7$, $53$ and about $8000$), against $0.64$, $0.76$ and $0.88$ times $C\log C$ for the central window at $0$.

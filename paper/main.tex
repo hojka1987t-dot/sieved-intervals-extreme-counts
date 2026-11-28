@@ -1,0 +1,52 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Sieved intervals with extreme counts and the critical points of Buchstab's function},pdfauthor={Tomasz Hojka}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\DeclareMathOperator{\li}{li}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\pts}[1]{|#1|_N}
+
+\title[Sieved intervals with extreme counts]{Sieved intervals with extreme counts\\ and the critical points of Buchstab's function}
+\author{Tomasz Hojka}
+\address{Independent researcher}
+\date{November 2026}
+\subjclass[2020]{11N05, 11N35, 11N25}
+\keywords{Sieve of Eratosthenes, primes in short intervals, Buchstab's function, Dickman's function, Maier's matrix method}
+
+\begin{document}
+
+\begin{abstract}
+Let $N$ be the product of the primes up to $p$. Maier's matrix method rests on the interval $[0,p^u]$, which contains $e^\gamma\omega(u)$ times the mean number of integers coprime to $N$, where $\omega$ is Buchstab's function. We study intervals of length about $p^u$ whose residues are those of an interval at $0$ only for the primes above $p^\theta$. On average they contain $G(u,\theta)$ times the mean number, with an explicit function $G$ such that $G(u,0^+)=e^\gamma\omega(u)$ and $\partial G/\partial\theta\,(u,0^+)=-e^\gamma\omega'(u)$. This improves the bounds of Granville and Lumley for the normalised extremes $\sigma^\pm(u)$ on explicit ranges of $u$; in particular $\sigma^+(2)\ge1.0819$, where equality with Maier's value $1.0101\ldots$ had been considered possible. By Maier's method the same constants hold for primes in intervals of length $(\log x)^\lambda$: numerically, they exceed Maier's constant for many primes when $1<\lambda<2.405$ or $2.764<\lambda<4.047$, and lie below his constant for few primes when $2<\lambda<3.231$. Intervals near a multiple of $\prod_{K<\ell\le p}\ell$, with $K$ fixed, contain $e^\gamma\omega(u)$ times the mean, and for large $p$ they are neither minimal nor maximal unless $u=2$ or $\omega'(u)=0$. At $u=2$, the minimum of $\omega$, we find the second-order term of their counts and an upper bound $Cp^2/(2\log p)+(E(C)+o(1))\,p^2/(4\log^2p)$ for the least number of integers coprime to $N$ in an interval of length $Cp^2$; the best centres found are $0$, $N/2$, $N/6$, $kN/30,\dots$ as $C$ grows. For the quantity $W_y$ of Banks, Ford and Tao this gives $W_y\le y/\log y+(1.4925\ldots+o(1))\,y\log_2y/\log^2y$, against the constant $2$ for the residue classes $a_p=0$.
+\end{abstract}
+
+\maketitle
+
+\input{s1_intro}
+\input{s2_rough}
+\input{s3_aligned}
+\input{s4_partial}
+\input{s5_two}
+\input{s6_primes}
+\input{refs}
+
+\end{document}

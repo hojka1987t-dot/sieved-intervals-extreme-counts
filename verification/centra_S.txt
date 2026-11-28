@@ -1,0 +1,35 @@
+p=997 u=1.5 Y=31480: c_0 = 6440; main term 6488; omega'(u) = -0.4444; Y/log^2 p = 660
+    S=(2,)         c - c_0 =     -412; main terms       -411; asymptotic formula      +814; exact/main-term difference      -1
+    S=(3,)         c - c_0 =     -284; main terms       -279; asymptotic formula      +484; exact/main-term difference      -5
+    S=(5,)         c - c_0 =     -229; main terms       -220; asymptotic formula      +295; exact/main-term difference      -9
+    S=(2, 3)       c - c_0 =    -1524; main terms      -1525; asymptotic formula     +1297; exact/main-term difference      +1
+    S=(2, 3, 5)    c - c_0 =    -2163; main terms      -2174; asymptotic formula     +1592; exact/main-term difference     +11
+    S=(2, 3, 5, 7) c - c_0 =    -2471; main terms      -2472; asymptotic formula     +1815; exact/main-term difference      +1
+p=997 u=1.8 Y=249833: c_0 = 43726; main term 43809; omega'(u) = -0.3086; Y/log^2 p = 5240
+    S=(2,)         c - c_0 =    +3964; main terms      +4109; asymptotic formula     +4484; exact/main-term difference    -145
+    S=(3,)         c - c_0 =    +2317; main terms      +2395; asymptotic formula     +2665; exact/main-term difference     -78
+    S=(5,)         c - c_0 =    +1387; main terms      +1446; asymptotic formula     +1627; exact/main-term difference     -59
+    S=(2, 3)       c - c_0 =    +3477; main terms      +3700; asymptotic formula     +7150; exact/main-term difference    -223
+    S=(2, 3, 5)    c - c_0 =    +1342; main terms      +1583; asymptotic formula     +8776; exact/main-term difference    -241
+    S=(2, 3, 5, 7) c - c_0 =     -714; main terms       -452; asymptotic formula    +10000; exact/main-term difference    -262
+p=997 u=2.5 Y=31386139: c_0 = 4999014; main term 5022976; omega'(u) = +0.0418; Y/log^2 p = 658327
+    S=(2,)         c - c_0 =   -93648; main terms     -99832; asymptotic formula    -76282; exact/main-term difference   +6184
+    S=(3,)         c - c_0 =   -54763; main terms     -58518; asymptotic formula    -45339; exact/main-term difference   +3755
+    S=(5,)         c - c_0 =   -32162; main terms     -34468; asymptotic formula    -27675; exact/main-term difference   +2306
+    S=(2, 3)       c - c_0 =   -52411; main terms     -61704; asymptotic formula   -121621; exact/main-term difference   +9293
+    S=(2, 3, 5)    c - c_0 =   +20543; main terms     +11145; asymptotic formula   -149297; exact/main-term difference   +9398
+    S=(2, 3, 5, 7) c - c_0 =   +80789; main terms     +72136; asymptotic formula   -170117; exact/main-term difference   +8653
+p=9973 u=1.5 Y=995952: c_0 = 153948; main term 154185; omega'(u) = -0.4444; Y/log^2 p = 11747
+    S=(2,)         c - c_0 =    +4264; main terms      +4352; asymptotic formula    +14476; exact/main-term difference     -88
+    S=(3,)         c - c_0 =    +2122; main terms      +2176; asymptotic formula     +8604; exact/main-term difference     -54
+    S=(5,)         c - c_0 =     +784; main terms       +872; asymptotic formula     +5252; exact/main-term difference     -88
+    S=(2, 3)       c - c_0 =    -9528; main terms      -9300; asymptotic formula    +23080; exact/main-term difference    -228
+    S=(2, 3, 5)    c - c_0 =   -23831; main terms     -23555; asymptotic formula    +28332; exact/main-term difference    -276
+    S=(2, 3, 5, 7) c - c_0 =   -34768; main terms     -34533; asymptotic formula    +32283; exact/main-term difference    -235
+p=9973 u=1.8 Y=15771989: c_0 = 2032236; main term 2032883; omega'(u) = -0.3086; Y/log^2 p = 186033
+    S=(2,)         c - c_0 =  +187474; main terms    +188319; asymptotic formula   +159195; exact/main-term difference    -845
+    S=(3,)         c - c_0 =  +111756; main terms    +112214; asymptotic formula    +94620; exact/main-term difference    -458
+    S=(5,)         c - c_0 =   +68362; main terms     +68825; asymptotic formula    +57756; exact/main-term difference    -463
+    S=(2, 3)       c - c_0 =  +267483; main terms    +269432; asymptotic formula   +253815; exact/main-term difference   -1949
+    S=(2, 3, 5)    c - c_0 =  +269687; main terms    +272433; asymptotic formula   +311571; exact/main-term difference   -2746
+    S=(2, 3, 5, 7) c - c_0 =  +241015; main terms    +244227; asymptotic formula   +355022; exact/main-term difference   -3212

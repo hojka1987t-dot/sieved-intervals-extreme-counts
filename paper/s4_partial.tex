@@ -1,0 +1,64 @@
+\section{Partially aligned windows}\label{sec:partial}
+
+\begin{proof}[Proof of Theorem~\ref{thm:partial}]
+Let $X=kQ_z$. For $t\ne0$ the integer $X+t$ is a point if and only if $\gcd(t,Q_z)=1$ and $\gcd(kQ_z+t,P_z)=1$. For fixed $t$, as $k$ runs over the residues modulo $P_z$ so does $kQ_z+t$, because $Q_z$ is invertible modulo $P_z$; and $X$ itself is not a point. Hence the mean over $X$ is exactly
+\begin{equation}\label{eq:exactmean}
+2A(Y)\,\varphi(P_z)/P_z,\qquad A(Y)=\#\{1\le t\le Y:\ t\ \text{has no prime factor in }(z,p]\}.
+\end{equation}
+Every $t\ge1$ is uniquely $t=mn$ with $m$ free of prime factors larger than $z$ and $n$ free of prime factors up to $z$; so $A(Y)=\sum_n\Psi(Y/n,z)$ over the $n\le Y$ with $n=1$ or $P^-(n)>p$, where $\Psi(x,z)$ is the number of positive integers up to $x$ without prime factors larger than $z$. We use $\Psi(x,z)=x\rho(\log x/\log z)+O(x/\log z+1)$, uniformly for $x\ge1$~\cite[\S III.5]{Te}. The term $n=1$ is $Y\rho(u/\theta)+O(Y/\log p)$. Let $f(t)=(Y/t)\,\rho(\log(Y/t)/\log z)$ for $p\le t\le Y$; then $0\le f(t)\le Y/t$ and $|f'(t)|\ll Y/t^2$. By Lemma~\ref{lem:rough} with $d=1$, the number of $n\in(p,t]$ in the sum is $B(t,p)+R(t)$ with $R(t)\ll t\,e^{-c\sqrt{\log p}}$, so
+\begin{align*}
+\sum_{n>p}f(n)&=\int_p^Yf(t)\,g_p(t)\,dt+\Bigl[f\,R\Bigr]_p^Y-\int_p^YR(t)f'(t)\,dt\\
+&=Y\int_1^u\rho\Bigl(\frac{u-v}\theta\Bigr)\omega(v)\,dv+O\bigl(Y\,e^{-c\sqrt{\log p}}\log p\bigr),
+\end{align*}
+where we substituted $t=p^v$. The error terms of $\Psi$ contribute $O(Y/\log z)\sum_{n>p}1/n+O(Y/\log p)$, and $\sum_{n>p}1/n\ll1$ by partial summation, since there are $O(t/\log p)$ of these $n$ up to $t$. Thus $A(Y)=\theta\,G(u,\theta)\,Y+O(Y/\log p)$. By Mertens' theorem $\varphi(P_z)/P_z=e^{-\gamma}(1+O(1/\log p))/(\theta\log p)$ and $\varphi(N)/N=e^{-\gamma}(1+O(1/\log p))/\log p$, which gives the first claim; all estimates are uniform for $u$ in compact subsets of $(1,\infty)$.
+
+Some window $[X-Y,X+Y]$ has at most, and some has at least, the mean number of points. Let $v\ge u>1$ and $y=\floor{p^u}$. Taking $2Y=p^v$, we get windows of length $\floor{p^v}+O(1)$ with at most $(G(v,\theta)+o(1))\,\mu_N(p^v)$ points, and windows with at least as many. For $v=u$ these give the bounds for $W_N(y)$ and $M_N(y)$, because a change of the length by $O(1)$ changes the count by $O(1)$. For $v>u$ such a window is the union of $\floor{p^v/(y+1)}+O(1)$ disjoint windows of length $y$ and of at most $y+1=o(\mu_N(p^v))$ further integers, so one of the shorter windows has at most $(G(v,\theta)+o(1))\,\mu_N(y)$ points, respectively at least as many.
+\end{proof}
+
+\begin{proposition}\label{prop:G}
+\begin{enumerate}
+\item[(a)] The two expressions in~\eqref{eq:G} are equal, and~\eqref{eq:Gzero} holds.
+\item[(b)] For $1<u\le2$ and $u-1\le\theta<1$, $G(u,\theta)=\theta^{-1}\bigl(\rho(u/\theta)+\log u\bigr)$.
+\item[(c)] Uniformly for $|\delta|\le\frac12$ and $0<\theta\le\frac12$,
+\[
+G(2+\delta,\theta)=\tfrac12e^\gamma+\tfrac14\int_0^\infty\rho(s)\,|\delta-\theta s|\,ds+O(\delta^2+\theta^2).
+\]
+For $\delta>0$ the integral is least at $\theta=\delta/m_0$, where it equals $e^\gamma\kappa_2\,\delta$, with $m_0$ and $\kappa_2$ as in~\eqref{eq:kappa}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Substitute $v=u-\theta s$. The term $\theta^{-1}\rho(u/\theta)$ tends to $0$ faster than any power of $\theta$, and $\int_0^\infty\rho=e^\gamma$; this gives the limit. Integrating $s\rho(s)=\int_{s-1}^s\rho$ over $s\ge0$ gives $\int_0^\infty s\rho(s)\,ds=\int_0^\infty\rho$. Since $\omega$ is Lipschitz on $[1,\infty)$ and differentiable at $u\ne2$, dominated convergence gives the derivative. (b) Here $(u-v)/\theta\le1$ and $\omega(v)=1/v$ on $[1,u]$. (c) For $|x|\le1$ we have $|\omega(2+x)-\frac12-\frac14|x||\le\frac12x^2$; apply this with $x=\delta-\theta s$ for $0\le s\le(1+\delta)/\theta$. The remaining parts of the integrals and the term $\theta^{-1}\rho((2+\delta)/\theta)$ are $O(\theta^2)$, since $\rho$ decays faster than exponentially. Let $V$ be a random variable with density $e^{-\gamma}\rho$; then $EV=1$ and $\int_0^\infty\rho(s)|\delta-\theta s|\,ds=e^\gamma\delta\,E|a-V|/a$ with $a=\delta/\theta$. The derivative of $a\mapsto E|a-V|/a$ is $(2E[V;V<a]-1)/a^2$, which vanishes at $a=m_0$ by~\eqref{eq:kappa}, and $E|m_0-V|/m_0=2P(V<m_0)-1=\kappa_2$.
+\end{proof}
+
+By the differential equation of $\rho$, $\rho(s)=1-\log s$ on $[1,2]$; hence $m_0\in(1,2)$ is the solution of $\frac34m^2-\frac12m^2\log m=\frac14+\frac12e^\gamma$, namely $m_0=1.4003003\ldots$, and $\kappa_2=2e^{-\gamma}(2m_0-1-m_0\log m_0)-1$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:sigma}]
+The inequalities between $\sigma^\pm$ and $b^\pm$ are Theorem~\ref{thm:partial}, and $b^+(u)\ge e^\gamma\omega(v)\ge b^-(u)$ for every $v\ge u$ by~\eqref{eq:Gzero}. (a) If $\omega'(u)<0$, then $G(u,\theta)>e^\gamma\omega(u)$ for small $\theta$ by~\eqref{eq:Gzero}; likewise for $\omega'(u)>0$. At the zeros $v_i$ of $\omega'$ we have $\omega(v_i-1)=\omega(v_i)$. On $(1,2)$, $\omega(u)=1/u$ decreases and exceeds $\omega(v_0)=\max_{v\ge2}\omega(v)$ for $u<v_0-1$. On $(v_0,v_1)$, $\omega$ decreases, and $\omega(u)>\omega(v_2-1)=\omega(v_2)$ for $u<v_2-1$; on $(2,v_0)$ it increases, and $\omega(u)<\omega(v_1-1)=\omega(v_1)$ for $u<v_1-1$. Here we use that $\omega(v_2)$ is the largest value of $\omega$ on $[v_1,\infty)$ and $\omega(v_1)$ the least on $[v_0,\infty)$. By~\cite[Theorem~1]{CG}, for every $v\ge2$ the maximum of $\omega(u)-e^{-\gamma}$ over $u\ge v$ equals its maximum over $v\le u\le v+2$, and likewise for the minimum. By~\cite[Theorem~2, Table~1]{CG}, the only critical points in $[v_1,v_1+2]$ are $v_1,v_2,v_3$, and $\omega(v_1+2)<e^{-\gamma}<\omega(v_2)$; the only critical points in $[v_0,v_0+2]$ are $v_0,v_1,v_2$, and $\omega(v_0+2)>e^{-\gamma}>\omega(v_1)$. This gives both claims; our computed values of $\omega$ agree with~\cite[Table~1]{CG}. (b) and~(c) are numerical: we computed $\sup_\theta G(v,\theta)$ and $\inf_\theta G(v,\theta)$ on a grid of step $0.02$ in $v\in(1,6]$ and located the ends of the ranges by root finding; two discretisations of $\rho$ and $\omega$ give values of $G$ that differ by less than $10^{-7}$. The gains are small for larger $u$: at most $5\cdot10^{-3}$ for $b^+$ when $u\ge3$, and at most $5\cdot10^{-4}$ for $b^-$ when $u\ge v_1$. Near $u=4.866$ the gain $e^\gamma\min_{v\ge u}\omega(v)-b^-(u)$ is below $2\cdot10^{-6}$ for $u>4.84$; so this end is less precise than the others, and we give three decimals. The gains continue beyond the ranges of~(b), for $b^+$ on an interval to the right of $v_2$ and for $b^-$ to the right of $v_3$, where they are below $5\cdot10^{-5}$. For $1<u\le2$ and $\theta\ge u-1$ our values of $G$ reproduce the constants of~\cite{MS}: the threshold $1.500462\ldots$, the minimising $1/\theta=1.75812\ldots$ there, and the value $0.8667$ at $u=1.4622$. (d) follows from Proposition~\ref{prop:G}(c) with $\theta=\delta/m_0$, and $\omega(2+\delta)=\frac12+\frac\delta4+O(\delta^2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:aligned}(b)]
+By part~(a), the $K$-aligned windows of length $y=\floor{p^u}$ have $(e^\gamma\omega(u)+o(1))\,\mu_N(y)$ points. If $\omega'(u)>0$, then $G(u,\theta)<e^\gamma\omega(u)$ for some $\theta$ by~\eqref{eq:Gzero}, and $\omega(v)>\omega(u)$ for some $v>u$; if $\omega'(u)<0$, then $G(u,\theta)>e^\gamma\omega(u)$ for some $\theta$ and $\omega(v)<\omega(u)$ for some $v>u$. At a strict local minimum of $\omega$, for instance at $u=2$, we have $\omega(v)>\omega(u)$ for some $v>u$, and at a strict local maximum $\omega(v)<\omega(u)$ for some $v>u$. By Theorem~\ref{thm:partial} there are windows of length $y$ with at most, and windows with at least, $(G(v,\theta)+o(1))\,\mu_N(y)$ points for every $v\ge u$ and $\theta\in(0,1)$, and by~\eqref{eq:Gzero} also with $e^\gamma\omega(v)$ in place of $G(v,\theta)$. In each case this gives windows with fewer, respectively with more, points than every $K$-aligned window.
+\end{proof}
+
+\subsection{Finite \texorpdfstring{$p$}{p}}
+The mean~\eqref{eq:exactmean} is exact, so the construction can be checked at finite $p$ by counting the integers up to $Y$ without prime factors in $(z,p]$. Table~\ref{tab:finite} gives the extreme means over all prime thresholds $z$. At $u=2$ the best threshold for the maximum is small: the shifted primes are those up to $7$, $23$ and $41$. The window at $0$ is still far from its limit $\frac12e^\gamma=0.8905$; the error term of Theorem~\ref{thm:partial} is not uniform as $\theta\to0$. The largest mean is already slightly above $\sup_\theta G(2,\theta)=1.0820$ for $p=9973$ and $31\,991$: at the maximising $z$ it exceeds $G(2,\log z/\log p)$ by $1.4\%$ and $1.0\%$, within the error term $O(1/\log p)$ of Theorem~\ref{thm:partial}. At $u=2.5$ and $u=3$ the means below the window at $0$ are visible at $p=997$. At $u=1.5$ the window at $0$ has $1.26$ times the mean number of points, against the limit $1.19$, and the partially aligned windows overtake it only at the larger $p$.
+
+\begin{table}[h]
+\centering
+\caption{The mean~\eqref{eq:exactmean} of $\pts{[X-Y,X+Y]}$ over the multiples $X$ of $Q_z$, divided by $\mu_N(2Y)$, for $Y=\floor{p^u}$: the window at $0$, and the largest and the smallest value over the window at $0$ and all primes $z\le p^{0.9}$, with the threshold $z$ in brackets. Exact counts. The last three columns are the limits $e^\gamma\omega(u)$, $\sup_\theta G(u,\theta)$ and $\inf_\theta G(u,\theta)$.}\label{tab:finite}
+\small
+\begin{tabular}{lrlllccc}
+\toprule
+$u$ & $p$ & at $0$ & largest & smallest & $e^\gamma\omega(u)$ & $\sup_\theta G$ & $\inf_\theta G$\\
+\midrule
+$2$ & $997$ & $0.9679$ & $1.0792$\ \ $(7)$ & $0.9679$\ \ (at $0$) & $0.8905$ & $1.0820$ & $0.8905$\\
+ & $9973$ & $0.9464$ & $1.0871$\ \ $(23)$ & $0.9464$\ \ (at $0$) & & & \\
+ & $31\,991$ & $0.9385$ & $1.0880$\ \ $(41)$ & $0.9385$\ \ (at $0$) & & & \\
+$2.5$ & $997$ & $0.9836$ & $1.0070$\ \ $(61)$ & $0.9735$\ \ $(3)$ & $1.0013$ & $1.0054$ & $0.9673$\\
+$3$ & $997$ & $1.0068$ & $1.0068$\ \ (at $0$) & $0.9955$\ \ $(19)$ & $1.0052$ & $1.0083$ & $0.9957$\\
+$1.5$ & $997$ & $1.2633$ & $1.2633$\ \ (at $0$) & $0.8761$\ \ $(31)$ & $1.1874$ & $1.3253$ & $0.8903$\\
+ & $9973$ & $1.2694$ & $1.2870$\ \ $(2)$ & $0.8715$\ \ $(131)$ & & & \\
+\bottomrule
+\end{tabular}
+\end{table}

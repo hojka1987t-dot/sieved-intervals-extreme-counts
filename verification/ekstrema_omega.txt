@@ -1,0 +1,21 @@
+check: omega(2.5) = 0.562186043243266, (1 + log 1.5)/2.5 = 0.562186043243266
+       omega(3)   = 0.564382393519982, (1 + log 2)/3   = 0.564382393519982
+
+critical points v_i (zeros of omega') and omega(v_i) - e^-gamma; in brackets Table 1 of Cheer-Goldston
+  v_0 = 2.7632228 (2.76322)   omega - e^-gamma = +5.683807e-03 (+5.68380e-03)   max
+  v_1 = 3.4697489 (3.46974)   omega - e^-gamma = -6.366546e-04 (-6.36654e-04)   min
+  v_2 = 4.2175394 (4.21753)   omega - e^-gamma = +6.220721e-05 (+6.22072e-05)   max
+  v_3 = 4.9949361 (4.99493)   omega - e^-gamma = -5.017222e-06 (-5.01722e-06)   min
+  v_4 = 5.7797392 (5.77973)   omega - e^-gamma = +3.388714e-07 (+3.38871e-07)   max
+  v_5 = 6.5611593 (6.56115)   omega - e^-gamma = -2.030065e-08 (-2.03006e-08)   min
+  v_6 = 7.3460516 (7.34605)   omega - e^-gamma = +1.094874e-09 (+1.09487e-09)   max
+  v_7 = 8.1359036 (8.13590)   omega - e^-gamma = -5.338519e-11 (-5.33852e-11)   min
+zeros of omega - e^-gamma: 2.48333 (2.48332), 3.22700 (3.22700), 4.00171 (4.00171), 4.78579 (4.78578), 5.56651 (5.56650), 6.35073 (6.35072), 7.14000 (7.14000), 7.93400 (7.93400)
+agreement with Table 1 (to the digits given there): True
+
+facts used in the proof of Corollary 1.2(a):
+  critical points in [v_1, v_1+2] = [3.46975, 5.46975]: ['3.46975', '4.21754', '4.99494']
+  omega(v_1+2) - e^-gamma = -4.866e-07 < 0 < omega(v_2) - e^-gamma = +6.221e-05
+  critical points in [v_0, v_0+2] = [2.76322, 4.76322]: ['2.76322', '3.46975', '4.21754']
+  omega(v_0+2) - e^-gamma = +1.330e-06 > 0 > omega(v_1) - e^-gamma = -6.367e-04
+  max of omega on [v_1, v_1+2] at v_2: True;  min of omega on [v_0, v_0+2] at v_1: True

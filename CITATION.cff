@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use these scripts, please cite the paper."
+title: "Sieved intervals with extreme counts and the critical points of Buchstab's function: verification scripts"
+authors:
+  - family-names: Hojka
+    given-names: Tomasz
+repository-code: "https://github.com/hojka1987t-dot/sieved-intervals-extreme-counts"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Sieved intervals with extreme counts and the critical points of Buchstab's function"
+  authors:
+    - family-names: Hojka
+      given-names: Tomasz
+  year: 2026
+  notes: "Preprint, Zenodo"
+  doi: "10.5281/zenodo.24620892"

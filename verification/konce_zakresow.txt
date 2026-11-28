@@ -1,0 +1,15 @@
+accuracy parameter n = 4000
+sup_theta G(u,.) = e^g omega(v_0): u = 2.4054074 (theta = 0.6087)
+sup_theta G(u,.) = e^g omega(v_2): u = 4.0472682 (theta = 0.5882)
+inf_theta G(u,.) = e^g omega(v_1): u = 3.2318494 (theta = 0.5997)
+inf_theta G(u,.) = e^g omega(v_3): u = 4.8664049 (theta = 0.5805)
+inf_theta G(u,.) = e^g/2 (Maier-Stewart: 1.500462161): u = 1.5004622 (theta = 0.5688)
+inf_theta G(1.4622, .) = 0.86669 at theta = 0.5416, 1/theta = 1.8466   (Maier-Stewart: g = 0.8667 at sigma = 0.4622)
+at u = 1.500462161: inf = 0.890536204 at 1/theta = 1.758122  (Maier-Stewart: v_min = 1.758121634), e^g/2 = 0.890536209
+G(2.0,0.402) = 1.081972232
+G(1.5,0.176) = 1.325301038
+G(2.2,0.129) = 0.928554937
+G(2.5,0.282) = 0.967266771
+G(3.0,0.148) = 1.008336855
+G(3.0,0.501) = 0.995700832
+max_theta G(2,.) = 1.081972261 at theta = 0.40211
